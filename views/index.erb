@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="yomikurabe-token" content="<%= Rack::Utils.escape_html(token) %>">
+<title>yomikurabe</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside id="sidebar">
+  <div class="brand">yomikurabe</div>
+  <div class="meta">原稿 <code id="rev"><%= Rack::Utils.escape_html(rev) %></code><br><span id="repo"><%= Rack::Utils.escape_html(repo) %></span></div>
+  <button id="reload" type="button">再読込</button>
+  <button id="update-source" type="button">原稿を更新</button>
+  <div id="update-result" hidden></div>
+  <div id="issues-error" class="err" hidden></div>
+  <div id="open-drafts"></div>
+  <nav id="chapters"></nav>
+  <div id="chapter-issues"></div>
+</aside>
+
+<main id="main">
+  <header id="sticky"></header>
+  <div id="content"></div>
+</main>
+
+<aside id="pane">
+  <div id="pane-empty">日本語または英語の行番号をクリックして行を選びます。shift+クリックで範囲を広げます。</div>
+  <div id="pane-body" hidden>
+    <form id="draft" autocomplete="off">
+      <h2>issue 下書き <span id="range-label"></span></h2>
+      <label>タイトル
+        <input id="title" type="text">
+      </label>
+      <div class="hint" id="title-hint">何をどう変えるとよいかを書きます（例: [ch02] 「A」は「B」とするほうがよい）</div>
+      <label>本文
+        <textarea id="body" rows="18"></textarea>
+      </label>
+      <div class="buttons">
+        <button id="btn-preview" type="button">プレビュー</button>
+        <button id="btn-ask" type="button">Claudeに聞く</button>
+        <button id="btn-submit" type="button" class="primary">起票</button>
+        <button id="btn-rebuild" type="button" hidden>この範囲で作り直す</button>
+      </div>
+      <div id="saved-draft" hidden>
+        <div id="saved-draft-info"></div>
+        <div class="buttons">
+          <button id="btn-save-draft" type="button">下書きを保存</button>
+          <button id="btn-retry" type="button" class="primary">GitHubで開き直す</button>
+          <button id="btn-discard" type="button">破棄</button>
+        </div>
+      </div>
+      <div id="preview" hidden></div>
+      <div id="result" hidden></div>
+    </form>
+    <section id="ask-panel" hidden>
+      <h2>Claudeの回答</h2>
+      <div id="ask-status"></div>
+      <pre id="ask-output"></pre>
+    </section>
+  </div>
+</aside>
+
+<div id="popover" hidden></div>
+
+<div id="modal" hidden>
+  <div class="dialog">
+    <h2>この内容でGitHubの新規issue画面を開きます</h2>
+    <div id="modal-meta"></div>
+    <pre id="modal-body"></pre>
+    <div class="buttons">
+      <button id="modal-cancel" type="button">キャンセル</button>
+      <button id="modal-ok" type="button" class="primary">GitHubで開く</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
